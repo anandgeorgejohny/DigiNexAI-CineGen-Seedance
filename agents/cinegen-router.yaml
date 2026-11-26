@@ -1,0 +1,65 @@
+# CineGen Multi-Model Router configuration
+# Edit this file to match the surfaces you actually have access to.
+# A surface marked available: false is excluded from routing.
+
+surfaces:
+  - id: seedance-2.0
+    priority: 1
+    available: true
+    strengths:
+      - cloth
+      - hair
+      - water
+      - weather
+      - 2d-anime
+      - dialogue
+      - 15s-dramatic
+      - multi-shot
+    budget_per_clip: null
+    region_lock: null
+
+  - id: kling-2.0
+    priority: 2
+    available: false
+    strengths:
+      - character-consistency
+      - close-up-expression
+      - 5s-10s
+    budget_per_clip: null
+    region_lock: null
+
+  - id: veo-2
+    priority: 3
+    available: false
+    strengths:
+      - photorealism
+      - complex-physics
+      - long-form
+      - architecture
+    budget_per_clip: null
+    region_lock: null
+
+  - id: sora
+    priority: 4
+    available: false
+    strengths:
+      - spatial-reasoning
+      - scene-complexity
+      - 20s-60s
+    budget_per_clip: null
+    region_lock: null
+
+  - id: runway-gen4
+    priority: 5
+    available: false
+    strengths:
+      - style-transfer
+      - reference-fidelity
+      - quick-iteration
+    budget_per_clip: null
+    region_lock: null
+
+routing_policy:
+  tiebreak: priority
+  fallback_always: true
+  require_fallback: false

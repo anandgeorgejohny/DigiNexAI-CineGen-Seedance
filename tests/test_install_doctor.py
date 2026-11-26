@@ -17,10 +17,10 @@ class InstallDoctorTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "source"
-        self.target = Path(self.temp.name) / "skills" / "seedance-20"
+        self.target = Path(self.temp.name) / "skills" / "diginexai-cinegen"
         self.root.mkdir()
         files = {
-            "SKILL.md": "---\nname: seedance-20\nmetadata:\n  version: 6.7.0\n---\nA skill.\n",
+            "SKILL.md": "---\nname: diginexai-cinegen\nmetadata:\n  version: 7.0.0\n---\nA skill.\n",
             "README.md": "# Source\n<!-- installed-readme-gallery:start -->\nOld gallery\n<!-- installed-readme-gallery:end -->\n<!-- installed-readme-validation:start -->\nDev checks\n<!-- installed-readme-validation:end -->\n",
             "scripts/install_codex_skill.py": "# fixture, not executable installation\n",
             "references/example.md": "# Example\nOriginal direction.\n",
@@ -60,12 +60,12 @@ class InstallDoctorTests(unittest.TestCase):
         with patch.object(doctor, "_read", side_effect=track):
             report = self.inspect()
         self.assertEqual(report["status"], "current")
-        self.assertEqual(report["installed_version"], "6.7.0")
+        self.assertEqual(report["installed_version"], "7.0.0")
         self.assertIsNone(report["installed_commit"])
         self.assertNotIn("private.env", seen)
         self.assertNotIn("SECRET", json.dumps(report))
         self.assertEqual(before, self.snapshot())
-        self.assertEqual(sorted(p.name for p in self.target.parent.iterdir()), ["seedance-20"])
+        self.assertEqual(sorted(p.name for p in self.target.parent.iterdir()), ["diginexai-cinegen"])
 
     def test_missing_directory_is_not_created(self):
         shutil.rmtree(self.target.parent)

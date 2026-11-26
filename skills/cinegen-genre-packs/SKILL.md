@@ -1,6 +1,6 @@
 ---
 name: cinegen-genre-packs
-description: "Expanded genre intelligence library for AI-directed video. Load when the user names a genre or tone (noir, sci-fi, music video, documentary, horror, rom-com, action, social-media hook, western, period drama) and wants the camera, light, blocking, palette, and directing approach pre-loaded for that genre. Extends and supersedes the upstream seedance-recipes skill for the genres it covers."
+description: "This skill should be used when the user names a genre or tone (noir, sci-fi, music video, documentary, horror, rom-com, action, social-media hook, western, period drama) and wants the camera language, lighting grammar, blocking style, palette, and directing approach pre-loaded for that genre."
 license: MIT
 user-invocable: true
 tags: [cinegen, genre, directing, templates]
@@ -10,6 +10,10 @@ metadata:
 ---
 
 # CineGen Genre Intelligence Packs
+
+## Intent
+
+Supply pre-loaded directing profiles for eight genres so that every shot table, palette choice, and prompt lock line reflects the genre's established camera language, lighting grammar, blocking conventions, and anti-slop vocabulary without the user having to specify each element. Load this skill when the user names a genre or describes a tonal intent; apply the matching profile before writing any shot table or prompt.
 
 Pre-loaded directing profiles for eight genres plus the upstream recipe library. Each genre pack defines:
 

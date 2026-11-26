@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTALLER = ROOT / "scripts" / "install_codex_skill.py"
-SKILL_NAME = "seedance-20"
+SKILL_NAME = "diginexai-cinegen"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import install_codex_skill as installer  # noqa: E402
@@ -2293,7 +2293,7 @@ class AtomicInstallRegressionTests(unittest.TestCase):
                 self.assertEqual(process.returncode, 0, stdout + stderr)
                 self.assertNotIn("Traceback", stderr)
                 self.assertTrue(
-                    "Installed seedance-20" in stdout or "another installer finished" in stdout,
+                    "Installed diginexai-cinegen" in stdout or "another installer finished" in stdout,
                     stdout,
                 )
             self.assert_completed(skills_dir / SKILL_NAME)

@@ -1440,7 +1440,7 @@ def _expected_route_paths(case: dict) -> set[str]:
     return {
         f"skills/{name}/SKILL.md"
         for name in case["skills_expected_to_activate"]
-        if name != "seedance-20"
+        if name not in ("seedance-20", "diginexai-cinegen")
     }
 
 

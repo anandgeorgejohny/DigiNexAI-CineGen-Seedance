@@ -70,7 +70,7 @@ class InstallScopeTests(unittest.TestCase):
             project = Path(tmp) / "My Film"
             home.mkdir()
             project.mkdir()
-            legacy = home / ".codex/skills/seedance-20/SKILL.md"
+            legacy = home / ".codex/skills/diginexai-cinegen/SKILL.md"
             legacy.parent.mkdir(parents=True)
             legacy.write_bytes(b"existing private local edits")
             before = (legacy.read_bytes(), legacy.stat().st_mtime_ns)
@@ -80,7 +80,7 @@ class InstallScopeTests(unittest.TestCase):
                         argv = ["--client", client, "--scope", scope]
                         if scope == "project":
                             argv += ["--project-root", str(project)]
-                        target = parent / folder / "skills/seedance-20"
+                        target = parent / folder / "skills/diginexai-cinegen"
                         with self.subTest(client=client, scope=scope):
                             with patch("sys.argv", ["installer", *argv]), contextlib.redirect_stdout(io.StringIO()):
                                 self.assertEqual(installer.main(), 0)

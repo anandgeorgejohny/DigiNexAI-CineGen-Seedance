@@ -1887,7 +1887,7 @@ class InTreeDestinationTests(unittest.TestCase):
     """copytree walks the source, so an in-tree destination copies itself.
 
     `--dest .claude/skills` from the repository root produced
-    .claude/skills/seedance-20/.claude/skills/seedance-20/... - 757 directories
+    .claude/skills/diginexai-cinegen/.claude/skills/diginexai-cinegen/... - 757 directories
     and a 4105-character path before it died on ENAMETOOLONG.
     """
 

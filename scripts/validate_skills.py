@@ -37,7 +37,17 @@ EXPECTED_SKILLS = [
     "seedance-vocab-ko", "seedance-vocab-ru", "seedance-vocab-zh",
 ]
 
-EXPECTED_VERSION = "6.7.0"
+# CineGen v7 — additional skills beyond the upstream set.
+# These are validated separately; they are not in EXPECTED_SKILLS to preserve
+# upstream behaviour (EXPECTED_SKILLS drives the missing/extra diff check for
+# the seedance-* namespace only).
+CINEGEN_EXTRA_SKILLS = [
+    "cinegen-storyboard-studio",
+    "cinegen-genre-packs",
+]
+
+SKILL_ROOT_NAME = "diginexai-cinegen"
+EXPECTED_VERSION = "7.0.0"
 
 REQUIRED_REFERENCES = [
     "references/api-status.md",
@@ -745,8 +755,8 @@ def validate_skill(path: Path, root: Path, errors: list[str], warnings: list[str
         errors.append(f"{rel}: name `{name}` does not match folder `{path.parent.name}`")
 
     if path != root / "SKILL.md":
-        if metadata_value(frontmatter, "parent") != "seedance-20":
-            errors.append(f"{rel}: missing metadata.parent: seedance-20")
+        if metadata_value(frontmatter, "parent") not in ("seedance-20", SKILL_ROOT_NAME):
+            errors.append(f"{rel}: missing metadata.parent: {SKILL_ROOT_NAME}")
 
     if metadata_value(frontmatter, "version") != EXPECTED_VERSION:
         errors.append(f"{rel}: metadata.version must be {EXPECTED_VERSION}")
@@ -815,6 +825,10 @@ def main() -> int:
     if "SKILL.md" in valid_required_paths:
         validate_skill(root / "SKILL.md", root, errors, warnings)
     for name in EXPECTED_SKILLS:
+        path = root / "skills" / name / "SKILL.md"
+        if os.path.lexists(path):
+            validate_skill(path, root, errors, warnings)
+    for name in CINEGEN_EXTRA_SKILLS:
         path = root / "skills" / name / "SKILL.md"
         if os.path.lexists(path):
             validate_skill(path, root, errors, warnings)
@@ -902,9 +916,9 @@ def main() -> int:
     if os.path.lexists(openai_yaml):
         yaml_text = read_repo_text(root=root, path=openai_yaml)
         for required in [
-            'display_name: "Seedance 2.0 Skill OS"',
-            'short_description: "Professional Seedance video prompting"',
-            'default_prompt: "Use $seedance-20',
+            'display_name: "DigiNexAI CineGen — Seedance Edition"',
+            'short_description: "Professional AI-directed video prompting"',
+            f'default_prompt: "Use ${SKILL_ROOT_NAME}',
             "allow_implicit_invocation: true",
         ]:
             if required not in yaml_text:

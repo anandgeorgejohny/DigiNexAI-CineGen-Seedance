@@ -1,6 +1,6 @@
 ---
 name: cinegen-storyboard-studio
-description: "Full pipeline from screenplay excerpt, treatment, or brief to a complete prompt package: scene breakdown, floor plan, shot table per scene, shot coherence pre-check, prompt compilation in sequence order, and surface routing. Loads the upstream sequence engine and prompt compiler. Use when the user has a multi-shot or multi-scene brief and wants a complete deliverable package rather than a single clip."
+description: "This skill should be used when creating a full prompt package from a screenplay excerpt, treatment, brief, or multi-scene idea — including scene breakdown, floor plans, shot tables, prompt compilation, surface routing, and delivery spec. Use for multi-shot or multi-scene projects requiring a complete deliverable package."
 license: MIT
 user-invocable: true
 tags: [cinegen, storyboard, screenplay, pipeline]
@@ -10,6 +10,10 @@ metadata:
 ---
 
 # CineGen Storyboard Studio
+
+## Intent
+
+Turn a treatment, screenplay excerpt, brief, or multi-scene idea into a complete prompt package: scene breakdown, floor plans, shot tables, prompt compilation, surface routing, and delivery spec. This skill wraps the upstream sequence engine and adds CineGen pipeline scaffolding that connects scene breakdown → geometry check → prompt compilation → surface routing into a single workflow.
 
 A full pipeline that takes a treatment, screenplay excerpt, brief, or idea and delivers a complete prompt package: scene breakdown → floor plans → shot tables → prompt compilation → surface routing → delivery spec.
 

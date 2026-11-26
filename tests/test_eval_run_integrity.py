@@ -1128,7 +1128,7 @@ class InputContractTests(unittest.TestCase):
             return {
                 "expected_output": "usable answer",
                 "failure_mode": "incorrect answer",
-                "skills_expected_to_activate": ["seedance-20"],
+                "skills_expected_to_activate": ["diginexai-cinegen"],
                 **case,
             }
 
@@ -1467,7 +1467,7 @@ class InputContractTests(unittest.TestCase):
             ("forbidden_behaviors", [{}]),
             ("forbidden_behaviors", ["A", "A"]),
             ("skills_expected_to_activate", ["../outside-skill"]),
-            ("skills_expected_to_activate", ["seedance-20", "seedance-20"]),
+            ("skills_expected_to_activate", ["diginexai-cinegen", "diginexai-cinegen"]),
             ("state_fixture", "."),
             ("critical", []),
             ("expected_sequence_relation", None),
@@ -1798,7 +1798,7 @@ class LedgerIntegrityTests(unittest.TestCase):
                     "expected_output": case.get("expected_output", "usable answer"),
                     "failure_mode": case.get("failure_mode", "incorrect answer"),
                     "skills_expected_to_activate": case.get(
-                        "skills_expected_to_activate", ["seedance-20"]
+                        "skills_expected_to_activate", ["diginexai-cinegen"]
                     ),
                 }
             )

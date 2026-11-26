@@ -15,12 +15,12 @@ import install_codex_skill as installer  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ANTIGRAVITY_WORKSPACE = ".agents/skills/seedance-20/"
-ANTIGRAVITY_GLOBAL = "~/.gemini/config/skills/seedance-20/"
+ANTIGRAVITY_WORKSPACE = ".agents/skills/diginexai-cinegen/"
+ANTIGRAVITY_GLOBAL = "~/.gemini/config/skills/diginexai-cinegen/"
 ANTIGRAVITY_WORKSPACE_ROOT = ".agents/skills/"
 ANTIGRAVITY_GLOBAL_ROOT = "~/.gemini/config/skills/"
 ANTIGRAVITY_CLI_ONLY = "~/.gemini/antigravity-cli/skills/"
-HERMES_GLOBAL = "~/.hermes/skills/seedance-20/"
+HERMES_GLOBAL = "~/.hermes/skills/diginexai-cinegen/"
 ANTIGRAVITY_DOCS = "https://antigravity.google/docs/cli/plugins"
 ANTIGRAVITY_CODELAB = (
     "https://codelabs.developers.google.com/getting-started-with-antigravity-skills"
@@ -89,7 +89,7 @@ class ClientInstallGuidanceTests(unittest.TestCase):
             self.assertIn("~/.hermes/skills/", row)
             self.assertIn("skills.external_dirs", row)
             self.assertNotIn("project `skills/`, `~/.hermes/skills/`", row)
-            self.assertNotIn("project `skills/seedance-20/` or", row)
+            self.assertNotIn("project `skills/diginexai-cinegen/` or", row)
 
         for path, document in active_markdown():
             for line_number, line in enumerate(document.splitlines(), start=1):

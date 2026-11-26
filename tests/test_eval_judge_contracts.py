@@ -57,7 +57,7 @@ def sizing_case(
             f"criterion {index}" for index in range(assertion_count)
         ],
         "failure_mode": "an unusable answer",
-        "skills_expected_to_activate": ["seedance-20"],
+        "skills_expected_to_activate": ["diginexai-cinegen"],
     }
     if required_count:
         case["required_output_sections"] = [

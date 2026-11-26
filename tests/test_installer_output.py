@@ -87,7 +87,7 @@ class UnicodeConsoleSubprocessTests(unittest.TestCase):
                 result.stdout.decode("cp1252") + result.stderr.decode("cp1252"),
             )
             stdout = result.stdout.decode("cp1252")
-            self.assertIn("Installed seedance-20 to", stdout)
+            self.assertIn("Installed diginexai-cinegen to", stdout)
             self.assertIn(r"\u6280\u80fd", stdout)
             self.assertIn(r"\U0001f680", stdout)
             self.assertEqual(result.stderr, b"")
@@ -102,7 +102,7 @@ class UnicodeConsoleSubprocessTests(unittest.TestCase):
 
             self.assertEqual(later.returncode, 1)
             stdout = later.stdout.decode("cp1252")
-            self.assertIn("seedance-20 is already installed at", stdout)
+            self.assertIn("diginexai-cinegen is already installed at", stdout)
             self.assertIn(r"\u6280\u80fd", stdout)
             self.assertIn("Run again with --force to replace it.", stdout)
             self.assertEqual(later.stderr, b"")

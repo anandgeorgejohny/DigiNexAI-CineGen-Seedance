@@ -616,7 +616,7 @@ class PortableRoutePayloadTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             payload = self.install(root / "installed-skills")
-            archive = root / "seedance-20.zip"
+            archive = root / "diginexai-cinegen.zip"
             with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
                 for path in payload.rglob("*"):
                     if path.is_file():
